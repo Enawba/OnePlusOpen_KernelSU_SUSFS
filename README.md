@@ -29,7 +29,7 @@ Flashing a custom kernel carries a risk of bootloops or data loss. Please make s
 
 ## 📱 Device Information & Compatibility
 
-This repository builds **OnePlus Open** GKI AnyKernel3 packages based on OnePlus Official Sources (`OnePlusOSS`) and WildKernels' patch stack.
+This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Kernel** by [Enawba](https://github.com/Enawba)) based on OnePlus Official Sources (`OnePlusOSS`), with the ColorOS / OxygenOS 17 kernel tree maintained at [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550).
 
 | Property | Value |
 |---|---|
@@ -37,15 +37,15 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages based on OnePlus
 | **Supported Models** | `CPH2551` |
 | **SoC / Platform** | Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`) |
 | **Kernel KMI** | `android13-5.15` |
-| **Supported ROMs** | Stock OxygenOS only |
+| **Supported ROMs** | Stock ColorOS / OxygenOS 17 (5.15.197), ColorOS / OxygenOS 16 (5.15.180) |
 | **Kernel `uname`** | `<kernel>-android13-OPEN-SUSFS` |
 
 ### Supported Kernel Versions
 
-| Build target | Kernel Version | Source Tree |
-|---|---|---|
-| `OPEN-5.15.197` (default) | `android13-5.15.197` | [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) *(5.15.180 → 5.15.197 merge from the OnePlus 11 / 12R `android13-5.15-2026-03` tree)* |
-| `OPEN-5.15.180` | `android13-5.15.180` | `OnePlusOSS/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_b_16.0.0_oneplus_open`) |
+| Build target | ROM | Kernel Version | Source Tree |
+|---|---|---|---|
+| `OPEN-COS17-5.15.197` (default) | ColorOS / OxygenOS 17 | `android13-5.15.197` | [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) *(5.15.180 → 5.15.197 merge from the OnePlus 11 / 12R `android13-5.15-2026-03` tree)* |
+| `OPEN-COS16-5.15.180` | ColorOS / OxygenOS 16 | `android13-5.15.180` | `OnePlusOSS/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_b_16.0.0_oneplus_open`) |
 
 > **Note:** Always verify your running kernel (`uname -r`) matches the target ZIP version before flashing. Do not flash an older kernel sublevel than your installed firmware.
 
@@ -55,10 +55,11 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages based on OnePlus
 
 ## 🔗 Additional Resources
 
+- 🏠 [Project Repository](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS)
 - 📦 [Releases (AnyKernel3 ZIPs)](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS/releases)
-- 🩹 [WildKernels Kernel Patches](https://github.com/WildKernels/kernel_patches)
+- 🌿 [COS 17 Kernel Source (5.15.197)](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open)
 - ⚡ [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher)
-- 🔧 [KernelSU-Next Manager](https://github.com/KernelSU-Next/KernelSU-Next/releases) / [WildKSU Manager](https://github.com/WildKernels/Wild_KSU/releases)
+- 🔧 [KernelSU-Next Manager](https://github.com/KernelSU-Next/KernelSU-Next/releases) / [KernelSU Manager](https://github.com/tiann/KernelSU/releases)
 - 🥷 [SUSFS Userspace Module](https://github.com/sidex15/ksu_module_susfs/releases)
 
 ---
@@ -66,7 +67,6 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages based on OnePlus
 ## ✨ Features
 
 - 🔐 **KernelSU / KernelSU-Next**: Kernel-mode root solution for Android GKI devices
-- 🔥 **WildKSU Manager Support**: Compatible with WildKernels' custom root manager
 - 🥷 **SUSFS**: Integrated `susfs4ksu` kernel patches for mount, path, kstat, uname, cmdline, and memory-map hiding, plus ADB JDWP socket hiding
 - 🛡️ **BBG (Baseband Guard)**: LSM-based security protecting critical device partitions
 - 🖧 **BBRv1 & BBRv3**: Improved TCP congestion control
@@ -98,21 +98,21 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages based on OnePlus
    - **KernelSU LKM (`init_boot`/`boot` patched):** Restore stock `init_boot.img` / `boot.img` first so LKM does not conflict with GKI KernelSU.
    - **APatch:** Clean up `/data/adb` leftovers **after** flashing the AnyKernel3 ZIP.
 3. Flash the AnyKernel3 ZIP to your active slot using [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher/releases).
-4. Install the matching [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next/releases) (or [WildKSU](https://github.com/WildKernels/Wild_KSU/releases)) Manager APK and flash [sidex15/ksu_module_susfs](https://github.com/sidex15/ksu_module_susfs/releases) inside the manager.
+4. Install the matching [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next/releases) (or [KernelSU](https://github.com/tiann/KernelSU/releases)) Manager APK and flash [sidex15/ksu_module_susfs](https://github.com/sidex15/ksu_module_susfs/releases) inside the manager.
 5. Reboot and verify `uname -r` and root status.
 
 ---
 
-## 🌟 Special Thanks
+## 🌟 Credits
 
-Based on **[WildKernels/OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS)** (`fatalcoder524` and contributors).
+**OPEN-SUSFS Kernel** is built and maintained by **[Enawba](https://github.com/Enawba)** — [Enawba/OnePlusOpen_KernelSU_SUSFS](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS).
 
 <div align="center">
 
 | 🔧 **Project** | 👨‍💻 **Developer / Maintainer** | 🔗 **Link** |
 |:---------------:|:----------------:|:-----------:|
-| **WildKernels** | fatalcoder524 & contributors | [![GitHub](https://img.shields.io/badge/GitHub-WildKernels-blue?style=flat-square&logo=github)](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS) |
-| **Kernel Patches** | WildKernels | [![GitHub](https://img.shields.io/badge/GitHub-kernel__patches-blue?style=flat-square&logo=github)](https://github.com/WildKernels/kernel_patches) |
+| **OPEN-SUSFS Kernel** | Enawba | [![GitHub](https://img.shields.io/badge/GitHub-Enawba-blue?style=flat-square&logo=github)](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS) |
+| **COS 17 Kernel Source** | Enawba | [![GitHub](https://img.shields.io/badge/GitHub-sm8550__kernel-blue?style=flat-square&logo=github)](https://github.com/Enawba/android_kernel_common_oneplus_sm8550) |
 | **KernelSU** | tiann | [![GitHub](https://img.shields.io/badge/GitHub-tiann-blue?style=flat-square&logo=github)](https://github.com/tiann/KernelSU) |
 | **KernelSU-Next** | rifsxd | [![GitHub](https://img.shields.io/badge/GitHub-rifsxd-blue?style=flat-square&logo=github)](https://github.com/KernelSU-Next/KernelSU-Next) |
 | **Magic-KSU** | 5ec1cff | [![GitHub](https://img.shields.io/badge/GitHub-5ec1cff-blue?style=flat-square&logo=github)](https://github.com/5ec1cff/KernelSU) |

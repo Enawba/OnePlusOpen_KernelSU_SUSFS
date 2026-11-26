@@ -6,7 +6,7 @@
 - **Hardware Models:** `CPH2551`
 - **SoC:** Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`)
 - **Kernel KMI:** `android13-5.15`
-- **Supported ROMs:** Stock OxygenOS only
+- **Supported ROMs:** Stock ColorOS / OxygenOS 17 (`5.15.197`) and 16 (`5.15.180`)
 
 > **Important:**
 > - Always back up your stock `boot.img` / `init_boot.img` before flashing.
@@ -14,7 +14,7 @@
 
 ## Kernel Version Matrix
 
-| Build target | Kernel Version | Kernel Source Base |
-|---|---|---|
-| `OPEN-5.15.197` | `android13-5.15.197` | `Enawba/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_c_17.0.0_oneplus_open`) |
-| `OPEN-5.15.180` | `android13-5.15.180` | `OnePlusOSS/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_b_16.0.0_oneplus_open`) |
+| Build target | ROM | Kernel Version | Kernel Source Base |
+|---|---|---|---|
+| `OPEN-COS17-5.15.197` | ColorOS / OxygenOS 17 | `android13-5.15.197` | `Enawba/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_c_17.0.0_oneplus_open`) |
+| `OPEN-COS16-5.15.180` | ColorOS / OxygenOS 16 | `android13-5.15.180` | `OnePlusOSS/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_b_16.0.0_oneplus_open`) |

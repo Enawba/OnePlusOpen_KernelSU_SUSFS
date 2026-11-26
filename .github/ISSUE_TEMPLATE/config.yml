@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Upstream WildKernels Community
-    url: https://github.com/WildKernels/OnePlus_KernelSU_SUSFS
-    about: Upstream OnePlus KernelSU + SUSFS build framework this project is based on.
+  - name: OnePlus Open KernelSU + SUSFS Releases
+    url: https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS/releases
+    about: Check the latest OnePlus Open (COS 17 / 5.15.197) builds before opening an issue.

@@ -17,11 +17,11 @@ on:
         required: true
         type: choice
         options:
-          - OPEN-5.15.197
-          - OPEN-5.15.180
+          - OPEN-COS17-5.15.197
+          - OPEN-COS16-5.15.180
           - ALL
           - android13-5.15
-        default: OPEN-5.15.197
+        default: OPEN-COS17-5.15.197
       ksu_options:
         description: 'Enter KernelSU build json'
         required: true
@@ -135,10 +135,10 @@ jobs:
           jq_filter="."
           
           case "$input" in
-            OPEN-5.15.197)
-              jq_filter="map(select(.model == \"OP-OPEN\"))"
+            OPEN-COS17-5.15.197|OPEN-5.15.197|A17)
+              jq_filter="map(select(.model == \"OP-OPEN\" and .os_version == \"A17\"))"
               ;;
-            OPEN-5.15.180)
+            OPEN-COS16-5.15.180|OPEN-5.15.180|A16)
               jq_filter="map(select(.model == \"OP-OPEN-5.15.180\"))"
               ;;
             ALL)
@@ -1223,10 +1223,6 @@ jobs:
           EOF
           fi
           cat << EOF >> release_notes.md
-          ### Community Managers
-          - **WildKSU Manager** (Recommended for additional features)  
-            → [GitHub Release](https://github.com/WildKernels/Wild_KSU/releases)
-          
           ### Required Module
           - **KSU SUSFS Module** (Required for SUSFS features)  
             → [GitHub Release](https://github.com/sidex15/ksu_module_susfs/releases)
@@ -1268,7 +1264,6 @@ jobs:
           - Added TMPFS_XATTR and TMPFS_POSIX_ACL support for Mountify.
           - Compiler optimizations (${{ inputs.optimize_level }}${MLGO_CHANGELOG}).
           - Additional General Optimisations.
-          - Wild_KSU Manager Support.
           - Unicode Bypass Fix
           - Droidspaces Support
           - NTSync Support
@@ -1282,9 +1277,9 @@ jobs:
           
           ## 🙏 Credits
           
-          - **WildKernels (`fatalcoder524`)** - Build framework, compatibility layer & kernel patches ([WildKernels/OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS))
-          - **KernelSU Next Team** - Root solution
-          - **KernelSU Team** - Root solution
+          - **${{ github.repository_owner }}** - OnePlus Open (SM8550) port, COS 17 5.15.197 kernel source & maintenance ([${{ github.repository }}](${{ github.server_url }}/${{ github.repository }}))
+          - **KernelSU Next Team (`rifsxd`)** - Root solution
+          - **KernelSU Team (`tiann`)** - Root solution
           - **simonpunk** - SUSFS development
           - **sidex15** - SUSFS userspace module
           - **osm0sis** - AnyKernel3 packaging
@@ -1293,7 +1288,7 @@ jobs:
           
           ---
           
-          **⚡ Built with ❤️ by the community**
+          **⚡ OPEN-SUSFS Kernel by ${{ github.repository_owner }}** - [${{ github.repository }}](${{ github.server_url }}/${{ github.repository }})
           
           EOF
           

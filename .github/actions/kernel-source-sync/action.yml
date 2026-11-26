@@ -101,8 +101,6 @@ runs:
                     if label:
                         base_filename = f"{label}-{rev}.tar.gz"
                         cache_repos = [TARGET_REPO]
-                        if TARGET_REPO != "WildKernels/OnePlus_KernelSU_SUSFS":
-                            cache_repos.append("WildKernels/OnePlus_KernelSU_SUSFS")
 
                         for cache_repo in cache_repos:
                             BASE_URL = f"https://github.com/{cache_repo}/releases/download/toolchain-cache"

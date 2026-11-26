@@ -2292,7 +2292,54 @@ runs:
             patch -p1 < "$KERNEL_PATCHES_FOLDER/common/bbg/0001-Enable-volume-input-to-enable-bbg-efisp-patch.patch"
           ;;
         esac
-        
+
+        # Rebrand the AnyKernel3 installer: own banner, kernel.string and footer
+        REPO_URL="${{ github.server_url }}/${{ github.repository }}"
+        OWNER="${{ github.repository_owner }}"
+        OS_NUM="${OP_OS_VERSION#A}"
+        case "$OS_NUM" in
+          17) OS_LABEL="ColorOS / OxygenOS 17" ;;
+          16) OS_LABEL="ColorOS / OxygenOS 16" ;;
+          *)  OS_LABEL="Android ${OS_NUM}" ;;
+        esac
+        cat > banner <<'EOF'
+          ___  ____  _____ _   _
+         / _ \|  _ \| ____| \ | |
+        | | | | |_) |  _| |  \| |
+        | |_| |  __/| |___| |\  |
+         \___/|_|   |_____|_| \_|
+
+           OnePlus Open  |  SM8550
+           KernelSU + SUSFS
+        EOF
+        {
+          echo "   ${OS_LABEL}  |  ${KERNEL_FULL_VER:-}"
+          echo "   by ${OWNER}"
+        } >> banner
+        sed -i "s|^kernel.string=.*|kernel.string=OPEN-SUSFS Kernel by ${OWNER}|" anykernel.sh
+        sed -i 's/Wild Kernels Supported:/GKI Kernel Supported:/' anykernel.sh
+        # Drop the upstream footer (everything from the first bare 'ui_print " "' line) and add ours
+        sed -i '/^ui_print " "$/,$d' anykernel.sh
+        {
+          echo 'ui_print " "'
+          echo "ui_print \"OPEN-SUSFS Kernel ${KERNEL_FULL_VER:-} (${OS_LABEL})\""
+          echo "ui_print \"${{ inputs.ksu_type }} ${KSUVER:-unknown} | SUSFS ${SUSVER:-n/a}\""
+          echo 'ui_print " "'
+          echo 'ui_print "GitHub Repository:"'
+          echo "ui_print \"$REPO_URL\""
+          echo 'ui_print " "'
+          echo 'ui_print "Credits: KernelSU (tiann), KernelSU-Next (rifsxd),"'
+          echo 'ui_print "SUSFS (simonpunk), AnyKernel3 (osm0sis), OnePlusOSS"'
+          echo 'ui_print " "'
+          echo "ui_print \"Thank you for using OPEN-SUSFS Kernel! - ${OWNER}\""
+          echo 'ui_print " "'
+        } >> anykernel.sh
+        if grep -qiE "wild ?kernels|thewildjames|weedman|t\.me/wild" anykernel.sh banner; then
+          echo "::error::Upstream AnyKernel3 branding still present after rebrand"
+          grep -niE "wild ?kernels|thewildjames|weedman|t\.me/wild" anykernel.sh banner
+          exit 1
+        fi
+
         ZIP_MODEL=$(echo "$OP_MODEL" | sed 's/-[0-9]\+\.[0-9]\+\.[0-9]\+$//')
         if [ "${{ env.OP_SUSFS }}" = true ]; then
           ZIP_NAME="AK3_${ZIP_MODEL}_${OP_OS_VERSION}_${KERNEL_FULL_VER}_${{ inputs.ksu_type }}_${KSUVER:-unknown}_SuSFS_${SUSVER:-unknown}.zip"
