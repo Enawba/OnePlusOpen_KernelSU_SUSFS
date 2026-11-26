@@ -56,6 +56,7 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Ke
 ## 🔗 Additional Resources
 
 - 🏠 [Project Repository](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS)
+- 📝 [Changelog](CHANGELOG.md)
 - 📦 [Releases (AnyKernel3 ZIPs)](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS/releases)
 - 🌿 [COS 17 Kernel Source (5.15.197)](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open)
 - ⚡ [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher)

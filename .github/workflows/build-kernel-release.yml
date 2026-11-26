@@ -847,7 +847,7 @@ jobs:
       REPO_NAME: ${{ github.event.repository.name }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SUSFS_BASE_VERSION: ${{ needs.set-op-model.outputs.susfs_base_version }}
-      RELEASE_NAME: 'OnePlus Open Kernel With KernelSU Next & SUSFS ${{ needs.set-op-model.outputs.susfs_base_version }}'
+      RELEASE_NAME: 'OPEN-SUSFS Kernel for OnePlus Open (COS 17) - KernelSU Next & SUSFS ${{ needs.set-op-model.outputs.susfs_base_version }}'
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@v6
@@ -856,11 +856,12 @@ jobs:
 
       - name: 🏷️ Generate and Create New Tag
         run: |
-          # Only search for tags starting with this SUSFS version
-          LATEST_MATCHING_TAG=$(gh api repos/$REPO_OWNER/$REPO_NAME/tags \
-            --jq "[.[] | select(.name | startswith(\"${SUSFS_BASE_VERSION}-r\"))] \
-                  | sort_by(.name | split(\"-r\")[1] | tonumber) \
-                  | last | .name // empty")
+          # Only search tags/releases starting with this SUSFS version.
+          # Releases are included so unpublished drafts (which have no git tag) still bump the -r counter.
+          LATEST_MATCHING_TAG=$( {
+              gh api --paginate "repos/$REPO_OWNER/$REPO_NAME/tags" --jq '.[].name'
+              gh api --paginate "repos/$REPO_OWNER/$REPO_NAME/releases" --jq '.[].tag_name'
+            } | grep -F "${SUSFS_BASE_VERSION}-r" | grep -E -- '-r[0-9]+$' | sort -V | tail -n1 || true)
           
           if [ -z "$LATEST_MATCHING_TAG" ]; then
             # No existing release for this version SUSFS → first release
@@ -1257,12 +1258,16 @@ jobs:
           ## 📜 Changelog
           
           ### This Release
-          - Updated SUSFS to $SUSFS_BASE_VERSION.
-          - Improved ccache build system.
-          - Enhanced SUSFS hiding capabilities.
-          - Added IP_SET, IPv6 NAT and TTL support.
-          - Added TMPFS_XATTR and TMPFS_POSIX_ACL support for Mountify.
+          - **ColorOS / OxygenOS 17 support**: kernel \`android13-5.15.197\` built from [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) (\`sm8550_c_17.0.0_oneplus_open\`).
+          - New **OPEN-SUSFS** AnyKernel3 installer banner, kernel string and credits.
+          - Build targets renamed to \`OPEN-COS17-5.15.197\` (default) and \`OPEN-COS16-5.15.180\`.
+          - SUSFS $SUSFS_BASE_VERSION.
           - Compiler optimizations (${{ inputs.optimize_level }}${MLGO_CHANGELOG}).
+          - Full history: [CHANGELOG.md](${{ github.server_url }}/${{ github.repository }}/blob/main/CHANGELOG.md)
+
+          ### Included Features
+          - IP_SET, IPv6 NAT and TTL support.
+          - TMPFS_XATTR and TMPFS_POSIX_ACL support for Mountify.
           - Additional General Optimisations.
           - Unicode Bypass Fix
           - Droidspaces Support
@@ -1301,7 +1306,7 @@ jobs:
             --repo "${{ env.REPO_OWNER }}/${{ env.REPO_NAME }}" \
             --title "${{ env.RELEASE_NAME }}" \
             --notes-file release_notes.md \
-            --draft
+            --latest
 
       - name: 📤 Upload Release Assets Dynamically
         run: |
