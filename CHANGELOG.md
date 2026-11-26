@@ -21,6 +21,6 @@ Release tags follow `<SUSFS version>-r<N>`; download builds from [Releases](http
 - WildKernels / WildKSU branding from the installer, README, release notes and issue templates.
 - WildKernels toolchain-cache fallback (this repository's own `toolchain-cache` release is used).
 
-## v2.4.0-r1 — 2026-11-24 (draft, unpublished)
+## v2.4.0-r1 — 2026-11-24 (draft, never published — removed; superseded by v2.4.0-r2)
 
 - Initial OnePlus Open KernelSU-Next + SUSFS v2.4.0 builds for `android13-5.15.197` and `android13-5.15.180`.
