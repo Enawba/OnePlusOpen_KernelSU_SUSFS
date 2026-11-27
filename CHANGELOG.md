@@ -8,6 +8,9 @@ Release tags follow `<SUSFS version>-r<N>`; download builds from [Releases](http
 ### Added
 - Credits to **WildKernels** (fatalcoder524 & contributors), the original project this is based on: README credits and release notes.
 
+### Changed
+- Release pages are now compact: a one-line summary, the changelog and a credits line (build config, feature list, manager links and install steps removed).
+
 ### Fixed
 - Release notes credits showed empty names (e.g. `KernelSU Next Team ()`) because backticks were run as shell commands.
 
