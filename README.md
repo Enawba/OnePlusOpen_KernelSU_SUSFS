@@ -58,6 +58,7 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Ke
 - 🏠 [Project Repository](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS)
 - 📝 [Changelog](CHANGELOG.md)
 - 📦 [Releases (AnyKernel3 ZIPs)](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS/releases)
+- 🐺 [WildKernels OnePlus_KernelSU_SUSFS (original project)](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS) · [WildKernels Kernel Patches](https://github.com/WildKernels/kernel_patches)
 - 🌿 [COS 17 Kernel Source (5.15.197)](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open)
 - ⚡ [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher)
 - 🔧 [KernelSU-Next Manager](https://github.com/KernelSU-Next/KernelSU-Next/releases) / [KernelSU Manager](https://github.com/tiann/KernelSU/releases)
@@ -108,12 +109,17 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Ke
 
 **OPEN-SUSFS Kernel** is built and maintained by **[Enawba](https://github.com/Enawba)** — [Enawba/OnePlusOpen_KernelSU_SUSFS](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS).
 
+This project is based on **[WildKernels/OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS)** by **fatalcoder524 and the WildKernels contributors**. The build framework, CI workflows, compatibility layer, kernel patches ([WildKernels/kernel_patches](https://github.com/WildKernels/kernel_patches)) and the AnyKernel3 installer ([WildKernels/AnyKernel3](https://github.com/WildKernels/AnyKernel3)) all come from their work. Huge thanks to them.
+
 <div align="center">
 
 | 🔧 **Project** | 👨‍💻 **Developer / Maintainer** | 🔗 **Link** |
 |:---------------:|:----------------:|:-----------:|
 | **OPEN-SUSFS Kernel** | Enawba | [![GitHub](https://img.shields.io/badge/GitHub-Enawba-blue?style=flat-square&logo=github)](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS) |
 | **COS 17 Kernel Source** | Enawba | [![GitHub](https://img.shields.io/badge/GitHub-sm8550__kernel-blue?style=flat-square&logo=github)](https://github.com/Enawba/android_kernel_common_oneplus_sm8550) |
+| **WildKernels (original project)** | fatalcoder524 & contributors | [![GitHub](https://img.shields.io/badge/GitHub-WildKernels-blue?style=flat-square&logo=github)](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS) |
+| **Kernel Patches** | WildKernels | [![GitHub](https://img.shields.io/badge/GitHub-kernel__patches-blue?style=flat-square&logo=github)](https://github.com/WildKernels/kernel_patches) |
+| **AnyKernel3 (fork)** | WildKernels | [![GitHub](https://img.shields.io/badge/GitHub-AnyKernel3-blue?style=flat-square&logo=github)](https://github.com/WildKernels/AnyKernel3) |
 | **KernelSU** | tiann | [![GitHub](https://img.shields.io/badge/GitHub-tiann-blue?style=flat-square&logo=github)](https://github.com/tiann/KernelSU) |
 | **KernelSU-Next** | rifsxd | [![GitHub](https://img.shields.io/badge/GitHub-rifsxd-blue?style=flat-square&logo=github)](https://github.com/KernelSU-Next/KernelSU-Next) |
 | **Magic-KSU** | 5ec1cff | [![GitHub](https://img.shields.io/badge/GitHub-5ec1cff-blue?style=flat-square&logo=github)](https://github.com/5ec1cff/KernelSU) |

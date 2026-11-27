@@ -3,6 +3,14 @@
 All notable changes to **OPEN-SUSFS Kernel** for the OnePlus Open (`SM8550` / `kalama`).
 Release tags follow `<SUSFS version>-r<N>`; download builds from [Releases](https://github.com/Enawba/OnePlusOpen_KernelSU_SUSFS/releases).
 
+## Unreleased
+
+### Added
+- Credits to **WildKernels** (fatalcoder524 & contributors), the original project this is based on: README credits and release notes.
+
+### Fixed
+- Release notes credits showed empty names (e.g. `KernelSU Next Team ()`) because backticks were run as shell commands.
+
 ## v2.4.0-r2 — 2026-11-27 — ColorOS / OxygenOS 17
 
 ### Added

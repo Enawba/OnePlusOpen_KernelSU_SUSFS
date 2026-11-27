@@ -1282,13 +1282,14 @@ jobs:
           
           ## 🙏 Credits
           
+          - **WildKernels (\`fatalcoder524\` & contributors)** - Original project this is based on: build framework, CI workflows, compatibility layer, kernel patches and AnyKernel3 installer ([WildKernels/OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS), [kernel_patches](https://github.com/WildKernels/kernel_patches))
           - **${{ github.repository_owner }}** - OnePlus Open (SM8550) port, COS 17 5.15.197 kernel source & maintenance ([${{ github.repository }}](${{ github.server_url }}/${{ github.repository }}))
-          - **KernelSU Next Team (`rifsxd`)** - Root solution
-          - **KernelSU Team (`tiann`)** - Root solution
+          - **KernelSU Next Team (\`rifsxd\`)** - Root solution
+          - **KernelSU Team (\`tiann\`)** - Root solution
           - **simonpunk** - SUSFS development
           - **sidex15** - SUSFS userspace module
           - **osm0sis** - AnyKernel3 packaging
-          - **OnePlus (`OnePlusOSS`)** - Official kernel source code
+          - **OnePlus (\`OnePlusOSS\`)** - Official kernel source code
           - **Community Contributors** - Testing and feedback
           
           ---
