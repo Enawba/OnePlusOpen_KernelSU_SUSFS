@@ -29,7 +29,7 @@ Flashing a custom kernel carries a risk of bootloops or data loss. Please make s
 
 ## 📱 Device Information & Compatibility
 
-This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Kernel** by [Enawba](https://github.com/Enawba)) based on OnePlus Official Sources (`OnePlusOSS`), with the ColorOS / OxygenOS 17 kernel tree maintained at [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550).
+This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Kernel** by [Enawba](https://github.com/Enawba)) based on OnePlus Official Sources (`OnePlusOSS`), with the ColorOS 17 kernel tree maintained at [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550).
 
 | Property | Value |
 |---|---|
@@ -37,14 +37,16 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Ke
 | **Supported Models** | `CPH2551` |
 | **SoC / Platform** | Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`) |
 | **Kernel KMI** | `android13-5.15` |
-| **Supported ROMs** | Stock ColorOS / OxygenOS 17 (5.15.197), ColorOS / OxygenOS 16 (5.15.180) |
+| **Supported ROMs** | Stock ColorOS 17 (5.15.197), ColorOS / OxygenOS 16 (5.15.180) |
 | **Kernel `uname`** | `<kernel>-android13-OPEN-SUSFS` |
 
 ### Supported Kernel Versions
 
+> **Note:** OnePlus has discontinued OxygenOS. From version 17 onward the stock firmware is **ColorOS 17**, and all builds here target ColorOS 17 going forward.
+
 | Build target | ROM | Kernel Version | Source Tree |
 |---|---|---|---|
-| `OPEN-COS17-5.15.197` (default) | ColorOS / OxygenOS 17 | `android13-5.15.197` | [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) *(5.15.180 → 5.15.197 merge from the OnePlus 11 / 12R `android13-5.15-2026-03` tree)* |
+| `OPEN-COS17-5.15.197` (default) | ColorOS 17 | `android13-5.15.197` | [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) *(5.15.180 → 5.15.197 merge from the OnePlus 11 / 12R `android13-5.15-2026-03` tree)* |
 | `OPEN-COS16-5.15.180` | ColorOS / OxygenOS 16 | `android13-5.15.180` | `OnePlusOSS/android_kernel_common_oneplus_sm8550` (`oneplus/sm8550_b_16.0.0_oneplus_open`) |
 
 > **Note:** Always verify your running kernel (`uname -r`) matches the target ZIP version before flashing. Do not flash an older kernel sublevel than your installed firmware.
@@ -90,7 +92,7 @@ This repository builds **OnePlus Open** GKI AnyKernel3 packages (**OPEN-SUSFS Ke
 
 ### Prerequisites
 - Unlocked bootloader on your **OnePlus Open**
-- Stock `boot.img` / `init_boot.img` backed up for your exact current OxygenOS/ColorOS build
+- Stock `boot.img` / `init_boot.img` backed up for your exact current ColorOS build
 - Existing root access (Magisk / KernelSU / APatch) to flash via Kernel Flasher
 
 ### Steps (via Kernel Flasher)

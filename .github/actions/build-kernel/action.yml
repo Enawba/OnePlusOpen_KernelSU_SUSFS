@@ -2298,7 +2298,7 @@ runs:
         OWNER="${{ github.repository_owner }}"
         OS_NUM="${OP_OS_VERSION#A}"
         case "$OS_NUM" in
-          17) OS_LABEL="ColorOS / OxygenOS 17" ;;
+          17) OS_LABEL="ColorOS 17" ;;
           16) OS_LABEL="ColorOS / OxygenOS 16" ;;
           *)  OS_LABEL="Android ${OS_NUM}" ;;
         esac

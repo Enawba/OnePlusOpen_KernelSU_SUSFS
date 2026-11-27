@@ -847,7 +847,7 @@ jobs:
       REPO_NAME: ${{ github.event.repository.name }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SUSFS_BASE_VERSION: ${{ needs.set-op-model.outputs.susfs_base_version }}
-      RELEASE_NAME: 'OPEN-SUSFS Kernel for OnePlus Open (COS 17) - KernelSU Next & SUSFS ${{ needs.set-op-model.outputs.susfs_base_version }}'
+      RELEASE_NAME: 'OPEN-SUSFS Kernel for OnePlus Open (ColorOS 17) - KernelSU Next & SUSFS ${{ needs.set-op-model.outputs.susfs_base_version }}'
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@v6
@@ -1072,11 +1072,11 @@ jobs:
           rm -f device_rows.md
 
           cat << EOF > release_notes.md
-          **OnePlus Open (SM8550)** · ColorOS / OxygenOS 17 · Kernel $kernel_uname_display · KernelSU Next + SUSFS $SUSFS_BASE_VERSION
+          **OnePlus Open (SM8550)** · ColorOS 17 · Kernel $kernel_uname_display · KernelSU Next + SUSFS $SUSFS_BASE_VERSION
           
           ## 📜 Changelog
           
-          - **ColorOS / OxygenOS 17 support**: kernel \`android13-5.15.197\` built from [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) (\`sm8550_c_17.0.0_oneplus_open\`).
+          - **ColorOS 17 support**: kernel \`android13-5.15.197\` built from [Enawba/android_kernel_common_oneplus_sm8550](https://github.com/Enawba/android_kernel_common_oneplus_sm8550/tree/oneplus/sm8550_c_17.0.0_oneplus_open) (\`sm8550_c_17.0.0_oneplus_open\`).
           - New **OPEN-SUSFS** AnyKernel3 installer banner and kernel string.
           - Build targets renamed to \`OPEN-COS17-5.15.197\` (default) and \`OPEN-COS16-5.15.180\`.
           - SUSFS $SUSFS_BASE_VERSION.
